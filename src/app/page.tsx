@@ -1,65 +1,95 @@
-import Image from "next/image";
+import React from 'react';
+import Head from 'next/head';
 
-export default function Home() {
+const Portfolio = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen bg-zinc-950 text-white selection:bg-rose-500">
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full z-50 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+          <h1 className="text-2xl font-bold tracking-tighter">WASEEM<span className="text-rose-500 text-3xl">.</span></h1>
+          <div className="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-widest">
+            <a href="#home" className="hover:text-rose-500 transition">Home</a>
+            <a href="#about" className="hover:text-rose-500 transition">About</a>
+            <a href="#services" className="hover:text-rose-500 transition">Services</a>
+            <a href="#contact" className="rgb-border px-4 py-1 rounded-full text-xs">Contact</a>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+      </nav>
+
+      {/* Hero Section */}
+      <section id="home" className="pt-32 pb-20 px-6">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <span className="text-rose-500 font-semibold tracking-widest uppercase">Fashion Boutique Owner</span>
+            <h2 className="text-6xl md:text-8xl font-extrabold mt-4 leading-none">Waseem Bukhari</h2>
+            <p className="mt-6 text-zinc-400 max-w-md text-lg">
+              Redefining modern elegance through curated fashion and bespoke design experiences.
+            </p>
+            <div className="mt-10 flex gap-4">
+              <button className="bg-rose-600 hover:bg-rose-700 px-8 py-4 rounded-none font-bold transition">VIEW COLLECTION</button>
+              <button className="border border-zinc-700 hover:border-white px-8 py-4 rounded-none font-bold transition">BOOK CONSULT</button>
+            </div>
+          </div>
+          <div className="relative group">
+            <div className="absolute -inset-1 .bg-gradient-to-r from-rose-500 to-blue-500 rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+            <img 
+              src="/waseem-bukhari.jpeg" 
+              alt="Waseem Bukhari" 
+              className="relative rounded-lg object-cover w-full h-[500px/] grayscale hover:grayscale-0 transition duration-500"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
         </div>
-      </main>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-20 bg-zinc-900/50">
+        <div className="max-w-7xl mx-auto px-6">
+          <h3 className="text-4xl font-bold mb-12">The Vision</h3>
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="p-8 border border-zinc-800 hover:bg-zinc-800 transition">
+              <h4 className="text-xl font-bold mb-4 text-rose-500">Modern Aesthetic</h4>
+              <p className="text-zinc-400">Minimalism meets bold expression in every piece we curate.</p>
+            </div>
+            {/* Repeat for other details */}
+          </div>
+        </div>
+      </section>
+
+      {/* Fashion Showcase (Services/Gallery) */}
+      <section id="services" className="py-20">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex justify-between items-end mb-12">
+            <h3 className="text-4xl font-bold">Latest Pieces</h3>
+            <p className="text-zinc-500">2026 Collection</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <img src="/wedding.jpeg" className="w-full h-96 object-cover hover:scale-[1.02] transition" alt="Fashion 1" />
+            <img src="/white.jpeg" className="w-full h-96 object-cover hover:scale-[1.02] transition" alt="Fashion 2" />
+            <img src="/mehndi.jpeg" className="w-full h-96 object-cover hover:scale-[1.02] transition" alt="Fashion 3" />
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-20 border-t border-zinc-800">
+        <div className="max-w-3xl mx-auto px-6 text-center">
+          <h3 className="text-5xl font-bold mb-8">Ready to Collaborate?</h3>
+          <p className="text-zinc-400 mb-12">Connect with Waseem Bukhari for exclusive fittings and brand inquiries.</p>
+          <form className="space-y-4">
+            <input type="text" placeholder="Name" className="w-full bg-zinc-900 border border-zinc-800 p-4 focus:outline-none focus:border-rose-500 transition" />
+            <input type="email" placeholder="Email" className="w-full bg-zinc-900 border border-zinc-800 p-4 focus:outline-none focus:border-rose-500 transition" />
+            <textarea placeholder="Message" rows={4} className="w-full bg-zinc-900 border border-zinc-800 p-4 focus:outline-none focus:border-rose-500 transition"></textarea>
+            <button className="w-full py-4 rgb-border font-bold tracking-widest uppercase hover:bg-white hover:text-black transition">Send Message</button>
+          </form>
+        </div>
+      </section>
+
+      <footer className="py-10 text-center text-zinc-600 text-sm">
+        © 2026 Waseem Bukhari Fashion Boutique. All Rights Reserved.
+      </footer>
     </div>
   );
-}
+};
+
+export default Portfolio;
